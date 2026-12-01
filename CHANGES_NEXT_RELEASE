@@ -1,1 +1,2 @@
 Upgrade Dockerfile from eclipse-temurin:17.0.20_8-jdk-noble to eclipse-temurin:17.0.21.1_2-jdk-noble
+Upgrade kafka-connect-jdbc for postgis from 10.9.7 to 10.9.10
