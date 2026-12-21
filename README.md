@@ -121,9 +121,15 @@ For deeper technical details about how Kafnus Connect is configured, built, and 
 
 ## 🛠️ Logging
 
-There is a way to change log level of kafnus-connect using logger API.
+Kafnus Connect does not provide its own logging-level API. To change a logger's
+level at runtime, use the **Kafka Connect REST API** exposed by the Connect
+worker. Its endpoint is `PUT /admin/loggers/{logger}`; replace `{logger}` with
+the fully qualified name of the logger to configure.
+See the [Kafka Connect logging documentation](https://docs.confluent.io/platform/current/connect/logging.html#change-log-levels)
+for the REST API request formats, supported log levels, and how to inspect
+current logger levels.
 
-For example to change from default (info) to debug some clases related with http connector like HttpSinkTask, AbstractHttpSender, BasicAuthHttpSender you can use: 
+For example, to set HTTP connector loggers to `DEBUG`:
 
 ```
 curl -s -X PUT -H "Content-Type: application/json" \
@@ -139,11 +145,11 @@ curl -s -X PUT -H "Content-Type: application/json" \
   -d '{"level":"DEBUG"}' | jq
 ```
 
-To change from default (info) to debug clases related with jdbc connector: 
+To set the JDBC connector logger to `DEBUG`:
 
 ```
 curl -s -X PUT -H "Content-Type: application/json" \
-http://localhost:8083/admin/loggers/io.confluent.connect.jdbc.sink.JdbcSinkTask \
+  http://localhost:8083/admin/loggers/io.confluent.connect.jdbc.sink.JdbcSinkTask \
   -d '{"level":"DEBUG"}' | jq
 ``` 
 
